@@ -1,0 +1,30 @@
+[20:25:26] === nba build
+[20:32:17] nba build: {'n_events': 1818, 'n_markets': 3636, 'events_joined_to_espn': 0.9372937293729373, 'unjoined_examples': ['KXNBAGAME-25OCT10BOSTOR', 'KXNBAGAME-25OCT10ORLPHI', 'KXNBAGAME-25OCT10PHXBKN', 'KXNBAGAME-25OCT10SACPOR', 'KXNBAGAME-25OCT10UTASAS'], 'result_agrees_with_espn': 1.0, 'markets_per_event': {2: 1818}, 'espn_games': 10575, 'espn_seasons': [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027], 'api_source_counts': {'historical': 2896, 'live': 740}, 'actual_close_minus_tip_h': {'count': 3408.0, 'mean': 2.75, 'std': 0.25, 'min': 2.17, '25%': 2.58, '50%': 2.74, '75%': 2.87, 'max': 5.12}, 'expected_exp_minus_tip_h': {'count': 3408.0, 'mean': 2.95, 'std': 0.73, 'min': -5.5, '25%': 3.0, '50%': 3.0, '75%': 3.0, 'max': 9.0}}
+[20:32:17] === nba snapshots
+[20:33:07] nba snapshots: 250,806 rows, in-window 242,638
+[20:33:07] === nba model
+[20:33:15] nba model: {'n_games_oos': 5594, 'logloss_model': 0.6161092270891305, 'logloss_home_rate': 0.6870718823238875, 'accuracy': 0.6585627457990705, 'last_params': {'const': -0.1726, 'elo_diff': 0.4286, 'pd_diff': 0.2072, 'rest_diff': 0.0933, 'b2b_h': -0.2002, 'b2b_a': 0.1315, 'playoff': -0.0019}}
+[20:33:15] === nba pricing
+[20:33:24] nba pricing: {'intercept': -0.6757, 'z_spread': 0.089, 'z_rel_spread': 0.0898, 'z_logv60': -0.0224, 'z_logv_open': -0.0356, 'z_log_illiq': 0.0288, 'z_ntr60': -0.0178, 'z_stale_trade': 0.0243, 'z_stale_quote': -0.0016, 'z_ofi60': -0.0051, 'z_absofi60': -0.0077, 'z_logtau': 0.013, 'z_extreme': 0.0561, 'z_ofi_perp': 0.0071}
+[20:33:29] === multi combine
+[20:33:31] combine: {'nba': 250806, 'weather': 636600} rows
+[20:33:31] === multi calibrate
+[20:33:36] rho: {'nba': {'rho': 0.0, 'rho_se': 0.007026247857509614, 'identified': True, 'mean_eta': -0.0058661648188999445, 'sd_eta': 1.006655995264881, 'n_events': 894, 'n_clusters': 122}, 'weather': {'rho': 0.0, 'rho_se': 0.004930169510008395, 'identified': True, 'mean_eta': 0.04148810419262036, 'sd_eta': 0.9319026623029216, 'n_events': 972, 'n_clusters': 243}}
+[20:56:43] calibrate: lambda={'nba': 0.0, 'weather': 0.0} err={'nba': (-0.922, 5626), 'weather': (0.089, 9370)}
+[20:56:43] === multi test
+[21:02:40] test S*_full: growth=0.0000 mdd=0.0000 buys={} pnl={}
+[21:03:52] test S1_model_only_indep_halfKelly: growth=-14.2621 mdd=-1.0000 buys={'nba': 3851, 'weather': 4043} pnl={'nba': -98561, 'weather': -1437}
+[21:04:05] test S2_mktcal_indep_halfKelly: growth=-1.5688 mdd=-0.7179 buys={'nba': 3419, 'weather': 22050} pnl={'nba': -64924, 'weather': -4938}
+[21:04:09] test S3_constblend_indep_halfKelly: growth=-6.3395 mdd=-0.9950 buys={'nba': 5844, 'weather': 16518} pnl={'nba': -94397, 'weather': -5006}
+[23:26:48] test D1: growth=-0.9742 mdd=-0.6109 buys={'nba': 4215, 'weather': 15744} pnl={'nba': -46428, 'weather': -5809}
+[23:26:48] test D1+S5_no_risk_constraints: growth=-3.9886 mdd=-0.9735 buys={'nba': 6350, 'weather': 16747} pnl={'nba': -88908, 'weather': -6371}
+[23:26:54] test D1+A4_rho0: growth=-0.9742 mdd=-0.6109 buys={'nba': 4215, 'weather': 15744} pnl={'nba': -46428, 'weather': -5809}
+[23:26:54] test D1+A5_no_HHI: growth=-0.9729 mdd=-0.6097 buys={'nba': 4224, 'weather': 15741} pnl={'nba': -46320, 'weather': -5871}
+[23:33:06] test D1+A6_no_bucket_caps: growth=-0.9662 mdd=-0.6081 buys={'nba': 4223, 'weather': 15740} pnl={'nba': -46065, 'weather': -5882}
+[23:35:43] test D1+A7_no_annualization: growth=-0.9366 mdd=-0.5968 buys={'nba': 4387, 'weather': 15705} pnl={'nba': -45073, 'weather': -5787}
+[23:35:43] test D1+LOBO_weather_only: growth=-0.0804 mdd=-0.1093 buys={'weather': 14303} pnl={'weather': -6266}
+[23:35:43] test D1+LOBO_nba_only: growth=-0.8236 mdd=-0.5423 buys={'nba': 4242} pnl={'nba': -46259}
+[00:24:20] test D1+R1_strict_fill: growth=-0.9093 mdd=-0.5902 buys={'nba': 4380, 'weather': 16312} pnl={'nba': -43572, 'weather': -6242}
+[01:13:45] test D1+R2_participation_25pct: growth=-1.1292 mdd=-0.6654 buys={'nba': 2875, 'weather': 14617} pnl={'nba': -40036, 'weather': -18418}
+[01:13:48] === multi report
+[01:13:52] report written

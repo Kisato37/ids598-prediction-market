@@ -1,0 +1,20 @@
+{
+  "n_events": 2796,
+  "n_markets": 16776,
+  "markets_without_result": 2,
+  "rules_source_counts": {
+    "NWS": 2360,
+    "TWC": 436
+  },
+  "events_not_exactly_one_yes": 1,
+  "markets_per_event": {
+    "6": 2796
+  },
+  "cli_semantics_agreement": 0.9998804399808704,
+  "cli_semantics_agreement_by_source": {
+    "NWS": 1.0,
+    "TWC": 0.9992354740061162
+  },
+  "share_markets_with_trades_in_window": 0.9876013352408202,
+  "event_partition_share": 1.0
+}

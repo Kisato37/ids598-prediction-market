@@ -1,0 +1,2 @@
+[03:33:53] KXBTCD: cutoff={'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'} events_to_fetch=692
+[03:44:54] 10/692 events, 2680 requests, 14 throttled, 4.1 req/s, last=KXBTCD-26NOV1017 mkts=80 trades=35135

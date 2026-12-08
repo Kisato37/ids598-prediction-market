@@ -1,0 +1,19 @@
+{
+  "fusion_model_month": "2026-02",
+  "coef": {
+    "intercept": -0.6757,
+    "z_spread": 0.089,
+    "z_rel_spread": 0.0898,
+    "z_logv60": -0.0224,
+    "z_logv_open": -0.0356,
+    "z_log_illiq": 0.0288,
+    "z_ntr60": -0.0178,
+    "z_stale_trade": 0.0243,
+    "z_stale_quote": -0.0016,
+    "z_ofi60": -0.0051,
+    "z_absofi60": -0.0077,
+    "z_logtau": 0.013,
+    "z_extreme": 0.0561,
+    "z_ofi_perp": 0.0071
+  }
+}

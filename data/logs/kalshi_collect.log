@@ -1,0 +1,66 @@
+[05:44:08] cutoff={'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'} events_to_fetch=2792
+[05:46:09] 50/2792 events, 1159 requests, 9.6 req/s, last=KXHIGHAUS-25AUG21 mkts=6 trades=739
+[05:48:04] 100/2792 events, 2185 requests, 9.2 req/s, last=KXHIGHAUS-25FEB09 mkts=6 trades=595
+[05:50:01] 150/2792 events, 3242 requests, 9.2 req/s, last=KXHIGHAUS-25JAN31 mkts=6 trades=821
+[05:51:52] 200/2792 events, 4247 requests, 9.1 req/s, last=KXHIGHAUS-25JUN08 mkts=6 trades=410
+[05:53:48] 250/2792 events, 5293 requests, 9.1 req/s, last=KXHIGHAUS-25MAY10 mkts=6 trades=585
+[05:55:42] 300/2792 events, 6301 requests, 9.1 req/s, last=KXHIGHAUS-25NOV22 mkts=6 trades=1034
+[05:57:41] 350/2792 events, 7309 requests, 9.0 req/s, last=KXHIGHAUS-25SEP20 mkts=6 trades=535
+[05:59:34] 400/2792 events, 8340 requests, 9.0 req/s, last=KXHIGHAUS-26APR26 mkts=6 trades=1806
+[06:02:01] 450/2792 events, 9331 requests, 8.7 req/s, last=KXHIGHAUS-26FEB25 mkts=6 trades=2136
+[06:02:04] ERROR failed after retries: /historical/markets/KXHIGHAUS-26APR19-B71.5/candlesticks {'start_ts': 1776520800, 'end_ts': 1776664740, 'period_interval': 1}
+[06:02:28] ERROR failed after retries: /historical/markets/KXHIGHAUS-26APR30-B78.5/candlesticks {'start_ts': 1777471200, 'end_ts': 1777615140, 'period_interval': 1}
+[06:03:04] ERROR failed after retries: /historical/markets/KXHIGHAUS-26AUG08-B95.5/candlesticks {'start_ts': 1786111200, 'end_ts': 1786255140, 'period_interval': 1}
+[06:04:04] 500/2792 events, 10412 requests, 8.7 req/s, last=KXHIGHAUS-26JUL25 mkts=6 trades=2520
+[06:05:15] ERROR failed after retries: /historical/markets/KXHIGHAUS-26JAN08-B84.5/candlesticks {'start_ts': 1767798000, 'end_ts': 1767938340, 'period_interval': 1}
+[06:05:57] 550/2792 events, 11400 requests, 8.7 req/s, last=KXHIGHAUS-26MAR08 mkts=6 trades=1782
+[06:07:57] 600/2792 events, 12429 requests, 8.7 req/s, last=KXHIGHAUS-26NOV01 mkts=6 trades=1680
+[06:10:44] 650/2792 events, 13756 requests, 8.6 req/s, last=KXHIGHAUS-26OCT19 mkts=6 trades=2068
+[06:12:51] 700/2792 events, 14834 requests, 8.6 req/s, last=KXHIGHCHI-25APR03 mkts=6 trades=1354
+[06:14:46] 750/2792 events, 15835 requests, 8.6 req/s, last=KXHIGHCHI-25AUG29 mkts=6 trades=1448
+[06:16:44] 800/2792 events, 16868 requests, 8.6 req/s, last=KXHIGHCHI-25FEB19 mkts=6 trades=1117
+[06:18:40] 850/2792 events, 17923 requests, 8.7 req/s, last=KXHIGHCHI-25JUL08 mkts=6 trades=895
+[06:20:33] 900/2792 events, 18922 requests, 8.7 req/s, last=KXHIGHCHI-25JUN29 mkts=6 trades=555
+[06:22:28] 950/2792 events, 19966 requests, 8.7 req/s, last=KXHIGHCHI-25MAY17 mkts=6 trades=524
+[06:24:23] 1000/2792 events, 20990 requests, 8.7 req/s, last=KXHIGHCHI-25OCT08 mkts=6 trades=1724
+[06:26:19] 1050/2792 events, 22050 requests, 8.7 req/s, last=KXHIGHCHI-25SEP10 mkts=6 trades=410
+[06:28:16] 1100/2792 events, 23096 requests, 8.7 req/s, last=KXHIGHCHI-26AUG14 mkts=6 trades=3084
+[06:28:58] ERROR failed after retries: /historical/markets/KXHIGHCHI-25SEP15-B84.5/candlesticks {'start_ts': 1757858400, 'end_ts': 1757998740, 'period_interval': 1}
+[06:30:17] 1150/2792 events, 24189 requests, 8.7 req/s, last=KXHIGHCHI-26JAN06 mkts=6 trades=4358
+[06:32:14] 1200/2792 events, 25266 requests, 8.8 req/s, last=KXHIGHCHI-26JUL11 mkts=6 trades=2823
+[06:34:13] 1250/2792 events, 26343 requests, 8.8 req/s, last=KXHIGHCHI-26MAR17 mkts=6 trades=3492
+[06:36:19] 1300/2792 events, 27492 requests, 8.8 req/s, last=KXHIGHCHI-26MAY23 mkts=6 trades=5177
+[06:39:15] 1350/2792 events, 28862 requests, 8.7 req/s, last=KXHIGHCHI-26OCT17 mkts=6 trades=3757
+[06:41:24] 1400/2792 events, 30000 requests, 8.7 req/s, last=KXHIGHCHI-26SEP28 mkts=6 trades=3922
+[06:43:22] 1450/2792 events, 31097 requests, 8.7 req/s, last=KXHIGHMIA-25AUG18 mkts=6 trades=1012
+[06:45:16] 1500/2792 events, 32097 requests, 8.8 req/s, last=KXHIGHMIA-25FEB12 mkts=6 trades=595
+[06:47:09] 1550/2792 events, 33143 requests, 8.8 req/s, last=KXHIGHMIA-25JUL04 mkts=6 trades=545
+[06:49:07] 1600/2792 events, 34205 requests, 8.8 req/s, last=KXHIGHMIA-25JUN24 mkts=6 trades=487
+[06:50:49] ERROR failed after retries: /historical/markets/KXHIGHMIA-25JUL11-B85.5/candlesticks {'start_ts': 1752156000, 'end_ts': 1752292740, 'period_interval': 1}
+[06:51:04] 1650/2792 events, 35227 requests, 8.8 req/s, last=KXHIGHMIA-25MAY18 mkts=6 trades=496
+[06:53:01] 1700/2792 events, 36240 requests, 8.8 req/s, last=KXHIGHMIA-25OCT06 mkts=6 trades=1768
+[06:54:56] 1750/2792 events, 37267 requests, 8.8 req/s, last=KXHIGHMIA-25SEP21 mkts=6 trades=957
+[06:56:52] 1800/2792 events, 38324 requests, 8.8 req/s, last=KXHIGHMIA-26AUG16 mkts=6 trades=4263
+[06:58:50] 1850/2792 events, 39399 requests, 8.8 req/s, last=KXHIGHMIA-26JAN08 mkts=6 trades=3019
+[06:59:43] ERROR failed after retries: /historical/markets/KXHIGHMIA-26AUG14-T96/candlesticks {'start_ts': 1786641212, 'end_ts': 1786770000, 'period_interval': 1}
+[07:00:51] 1900/2792 events, 40500 requests, 8.8 req/s, last=KXHIGHMIA-26JUL29 mkts=6 trades=7453
+[07:02:52] 1950/2792 events, 41680 requests, 8.8 req/s, last=KXHIGHMIA-26MAR18 mkts=6 trades=4415
+[07:04:57] 2000/2792 events, 42834 requests, 8.8 req/s, last=KXHIGHMIA-26MAY31 mkts=6 trades=4125
+[07:08:04] 2050/2792 events, 44301 requests, 8.8 req/s, last=KXHIGHMIA-26OCT21 mkts=6 trades=3598
+[07:10:13] 2100/2792 events, 45456 requests, 8.8 req/s, last=KXHIGHNY-25APR18 mkts=6 trades=1178
+[07:12:12] 2150/2792 events, 46540 requests, 8.8 req/s, last=KXHIGHNY-25DEC10 mkts=6 trades=3694
+[07:13:10] ERROR failed after retries: /historical/markets {'event_ticker': 'KXHIGHNY-25APR19', 'limit': 100}
+[07:14:06] 2200/2792 events, 47607 requests, 8.8 req/s, last=KXHIGHNY-25FEB28 mkts=6 trades=1127
+[07:16:01] 2250/2792 events, 48648 requests, 8.8 req/s, last=KXHIGHNY-25JUL06 mkts=6 trades=1121
+[07:18:00] 2300/2792 events, 49715 requests, 8.8 req/s, last=KXHIGHNY-25JUN25 mkts=6 trades=1376
+[07:19:52] 2350/2792 events, 50714 requests, 8.8 req/s, last=KXHIGHNY-25MAY26 mkts=6 trades=715
+[07:21:49] 2400/2792 events, 51756 requests, 8.8 req/s, last=KXHIGHNY-25OCT15 mkts=6 trades=2266
+[07:23:41] 2450/2792 events, 52779 requests, 8.8 req/s, last=KXHIGHNY-25SEP25 mkts=6 trades=1306
+[07:25:49] 2500/2792 events, 53978 requests, 8.8 req/s, last=KXHIGHNY-26AUG14 mkts=6 trades=3137
+[07:27:51] 2550/2792 events, 55155 requests, 8.9 req/s, last=KXHIGHNY-26JAN16 mkts=6 trades=6412
+[07:29:54] 2600/2792 events, 56326 requests, 8.9 req/s, last=KXHIGHNY-26JUN05 mkts=6 trades=6920
+[07:31:56] 2650/2792 events, 57504 requests, 8.9 req/s, last=KXHIGHNY-26MAR23 mkts=6 trades=2956
+[07:34:20] 2700/2792 events, 58811 requests, 8.9 req/s, last=KXHIGHNY-26NOV02 mkts=6 trades=3296
+[07:37:44] 2750/2792 events, 60379 requests, 8.9 req/s, last=KXHIGHNY-26OCT27 mkts=6 trades=5618
+[07:38:02] ERROR failed after retries: /markets/trades {'cursor': 'EhIKEAcmKCAvWabdQ3bsf07TC4gaDAjf-f_XBhDwlN3NAg', 'ticker': 'KXHIGHNY-26NOV20-B66.5', 'min_ts': 1795100400, 'max_ts': 1795194600, 'limit': 1000}
+[07:39:40] finished

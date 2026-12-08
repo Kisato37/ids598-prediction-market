@@ -1,0 +1,36 @@
+{
+  "rho": {
+    "rho": 0.017375282192491934,
+    "rho_se": 0.024522115545729802,
+    "identified": true,
+    "mean_eta": 0.03929180989076186,
+    "sd_eta": 0.9227227104576737,
+    "n_events": 972,
+    "n_clusters": 243
+  },
+  "payout_lag_h": 8.102777777777778,
+  "err_validation": {
+    "n": 8826,
+    "mean_realized": 0.006060232143592154,
+    "mean_predicted": 0.06459168796465901,
+    "err": 0.09382371531934537,
+    "err_se": 0.18551297129453997,
+    "hit_rate": 0.7622932245637888,
+    "n_days": 243
+  },
+  "lambda": 0.0,
+  "validation_lambda1": {
+    "final_nav": 99765.03999999956,
+    "total_return": -0.0023496000000043926,
+    "ann_log_growth": -0.003504543241370357,
+    "sharpe_daily_ann": -0.085317715739874,
+    "max_drawdown": -0.027898462051704875,
+    "cvar95_daily": 0.003528387422426167,
+    "n_buys": 8826,
+    "contracts": 255033.0,
+    "fees": 2831.55,
+    "gross_bought": 185131.96,
+    "avg_exposure_frac": 0.008637342594515611,
+    "days": 245.0
+  }
+}

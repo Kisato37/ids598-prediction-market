@@ -1,0 +1,16 @@
+[project]
+name = "pm"
+version = "0.1.0"
+description = "Constrained Simultaneous Kelly framework for Kalshi prediction markets (IDS 598)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "pandas", "scipy", "pyarrow", "duckdb", "httpx", "tenacity",
+  "cvxpy", "clarabel", "scikit-learn", "statsmodels", "matplotlib", "pyyaml", "pytest",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,68 @@
+{
+  "rho": {
+    "nba": {
+      "rho": 0.0,
+      "rho_se": 0.0070237563598787404,
+      "identified": true,
+      "mean_eta": -0.005867982109555058,
+      "sd_eta": 1.006656533501086,
+      "n_events": 894,
+      "n_clusters": 122
+    },
+    "weather": {
+      "rho": 0.0,
+      "rho_se": 0.004930169510008395,
+      "identified": true,
+      "mean_eta": 0.04148810419262036,
+      "sd_eta": 0.9319026623029216,
+      "n_events": 972,
+      "n_clusters": 243
+    }
+  },
+  "rho_used": {
+    "nba": 0.0,
+    "weather": 0.0
+  },
+  "payout_lag_h": {
+    "nba": 0.1388888888888889,
+    "weather": 8.102777777777778
+  },
+  "err_validation": {
+    "nba": {
+      "n": 5593,
+      "mean_realized": -0.11441158340650916,
+      "mean_predicted": 0.11765165306996708,
+      "err": -0.9724604833088825,
+      "err_se": 0.5260609353260366,
+      "hit_rate": 0.28392633649204363,
+      "n_days": 128
+    },
+    "weather": {
+      "n": 9400,
+      "mean_realized": 0.005872993500405555,
+      "mean_predicted": 0.06998355587340452,
+      "err": 0.08391962121829591,
+      "err_se": 0.17373968725279046,
+      "hit_rate": 0.7607446808510638,
+      "n_days": 243
+    }
+  },
+  "lambda": {
+    "nba": 0.0,
+    "weather": 0.0
+  },
+  "validation_lambda1": {
+    "final_nav": 57827.44000000035,
+    "total_return": -0.4217255999999965,
+    "ann_log_growth": -0.7996519024192458,
+    "sharpe_daily_ann": -1.8203714483723459,
+    "max_drawdown": -0.4758734430886499,
+    "cvar95_daily": 0.046317536461783874,
+    "n_buys": 14993,
+    "contracts": 1334893.0,
+    "fees": 16202.89,
+    "gross_bought": 477000.93000000005,
+    "avg_exposure_frac": 0.022292010709119008,
+    "days": 250.0
+  }
+}

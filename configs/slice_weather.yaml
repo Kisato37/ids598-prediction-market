@@ -1,0 +1,73 @@
+# Vertical slice: one inner bucket (US city daily highs), end to end.
+# Every value here is a planning default; tuned values are written by the pipeline to
+# reports/slice_weather/tuned.json (validation only) before the test run.
+
+bucket: weather_city_highs
+macro_bucket: Weather
+
+cities:
+  NY:  {series: KXHIGHNY,  legacy_prefix: HIGHNY,  cli: KNYC, asos: NYC, mos: KNYC, lst_offset_h: -5}
+  CHI: {series: KXHIGHCHI, legacy_prefix: HIGHCHI, cli: KMDW, asos: MDW, mos: KMDW, lst_offset_h: -6}
+  MIA: {series: KXHIGHMIA, legacy_prefix: HIGHMIA, cli: KMIA, asos: MIA, mos: KMIA, lst_offset_h: -5}
+  AUS: {series: KXHIGHAUS, legacy_prefix: HIGHAUS, cli: KAUS, asos: AUS, mos: KAUS, lst_offset_h: -6}
+
+dates:
+  kalshi_start: "2025-01-01"      # Kalshi data pulled for target dates in [kalshi_start, kalshi_end]
+  kalshi_end: "2026-11-30"
+  emos_train_start: "2022-01-01"  # forecast/obs history used to train the private model
+  calib_end: "2025-06-30"         # market-calibration initial training window ends
+  valid_start: "2025-07-01"
+  valid_end: "2026-02-28"
+  test_start: "2026-03-01"
+  test_end: "2026-11-30"
+
+decision:
+  grid_minutes: 60               # slice uses an hourly grid (plan default 15 min)
+  window_end_lst_hour: 12        # trade from market open until 12:00 local standard time on target day
+  latency_minutes: 1
+  fill_check_minutes: 5
+
+availability_lag_hours:          # when a forecast run becomes usable after its nominal run time
+  NBS: 2
+  GFS: 5
+
+costs:
+  taker_theta: 0.07
+  fee_multiplier: 1.0            # KXHIGH* series fee_type=quadratic, multiplier 1 (verified 2026-12-06)
+
+candidates:
+  edge_min: 0.01
+  spread_max: 0.06
+  price_band: [0.03, 0.97]
+
+risk:
+  bankroll: 100000
+  u_mkt: 0.02
+  u_evt: 0.04
+  u_bucket: 0.15
+  U_macro: 0.30
+  gross_G: 0.80
+  cash_buffer: 0.02
+  hhi_max: 0.35
+  cvar_alpha_bucket: 0.975
+  cvar_kappa_bucket: 0.03
+  cvar_alpha_port: 0.99
+  cvar_kappa_port: 0.08
+  participation: 0.05            # Predexon not used in the slice -> fallback cap
+  hard_mult: 1.5
+
+temporal:
+  T_year_hours: 8760
+  tau_floor_hours: 1.0
+  windows_hours: [1, 6, 24, 72, 336, 1440]
+  no_trade_abs: 0.00005         # $5 at $100k (orders are participation-capped, often small)
+  no_trade_rel: 0.25
+  min_order_usd: 1.0
+
+scenarios:
+  S: 1000
+  seed: 661
+
+err:
+  lcb_z: 0.8416                  # one-sided 80%
+  bootstrap_reps: 1000

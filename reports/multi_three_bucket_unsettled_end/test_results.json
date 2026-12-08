@@ -1,0 +1,878 @@
+{
+  "S*_full": {
+    "final_nav": 100000.0,
+    "total_return": 0.0,
+    "ann_log_growth": 0.0,
+    "sharpe_daily_ann": NaN,
+    "max_drawdown": 0.0,
+    "cvar95_daily": -0.0,
+    "n_buys": 0,
+    "contracts": 0.0,
+    "fees": 0.0,
+    "gross_bought": 0.0,
+    "avg_exposure_frac": 0.0,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {},
+    "buys_by_bucket": {},
+    "err_by_bucket": {},
+    "mean_true_hhi_when_invested": NaN,
+    "avg_expo_by_bucket": {
+      "btc": 0.0,
+      "nba": 0.0,
+      "weather": 0.0
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.0,
+      "nba": 0.0,
+      "weather": 0.0
+    },
+    "solve_fail_rate": NaN,
+    "runtime_s": 128.6
+  },
+  "S1_model_only_indep_halfKelly": {
+    "final_nav": 2.7100000001193654,
+    "total_return": -0.9999728999999988,
+    "ann_log_growth": -13.942781448630672,
+    "sharpe_daily_ann": -3.430932560658476,
+    "max_drawdown": -0.999973223971204,
+    "cvar95_daily": 0.6712800237103443,
+    "n_buys": 10254,
+    "contracts": 1135294.0,
+    "fees": 13013.83,
+    "gross_bought": 379253.36,
+    "avg_exposure_frac": 0.3072609189891428,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": -2803.449999999998,
+      "nba": -95294.02,
+      "weather": -1899.82
+    },
+    "buys_by_bucket": {
+      "btc": 2172,
+      "nba": 3770,
+      "weather": 4312
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 2172,
+        "mean_realized": 0.012238935481943474,
+        "mean_predicted": 0.08246174144705477,
+        "err": 0.14841956120707905,
+        "err_se": 0.45903614723006203,
+        "hit_rate": 0.8112338858195212,
+        "n_days": 90
+      },
+      "nba": {
+        "n": 3770,
+        "mean_realized": -0.2784115537126583,
+        "mean_predicted": 0.32775611976134245,
+        "err": -0.8494473083077299,
+        "err_se": 0.20119645453522558,
+        "hit_rate": 0.2883289124668435,
+        "n_days": 79
+      },
+      "weather": {
+        "n": 4312,
+        "mean_realized": -0.05932534291335039,
+        "mean_predicted": 0.42940783052084586,
+        "err": -0.13815617391371815,
+        "err_se": 0.06472804736636441,
+        "hit_rate": 0.6110876623376624,
+        "n_days": 114
+      }
+    },
+    "mean_true_hhi_when_invested": 0.623832854600862,
+    "avg_expo_by_bucket": {
+      "btc": 0.03852444359406534,
+      "nba": 0.07990668817983523,
+      "weather": 0.1888297872152422
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.7045968349653847,
+      "nba": 0.8179290053519905,
+      "weather": 0.9218848167516219
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 160.2
+  },
+  "S2_mktcal_indep_halfKelly": {
+    "final_nav": 35981.909999999894,
+    "total_return": -0.640180900000001,
+    "ann_log_growth": -1.3552395844904193,
+    "sharpe_daily_ann": -1.680890691070061,
+    "max_drawdown": -0.6979958248473929,
+    "cvar95_daily": 0.11651696911762675,
+    "n_buys": 29081,
+    "contracts": 2332931.0,
+    "fees": 19886.949999999997,
+    "gross_bought": 1194675.5299999998,
+    "avg_exposure_frac": 0.07265657095744969,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 6061.710000000008,
+      "nba": -65812.25,
+      "weather": -4757.599999999996
+    },
+    "buys_by_bucket": {
+      "btc": 3910,
+      "nba": 3404,
+      "weather": 21767
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 3910,
+        "mean_realized": -0.0014105366222283626,
+        "mean_predicted": 0.020897681107751018,
+        "err": -0.0674972794806975,
+        "err_se": 0.8940486278551771,
+        "hit_rate": 0.8713554987212276,
+        "n_days": 73
+      },
+      "nba": {
+        "n": 3404,
+        "mean_realized": -0.39812563405513135,
+        "mean_predicted": 0.12637719050066187,
+        "err": -3.1502966039828704,
+        "err_se": 0.9795044997643686,
+        "hit_rate": 0.11368977673325499,
+        "n_days": 57
+      },
+      "weather": {
+        "n": 21767,
+        "mean_realized": 0.0020279660562232643,
+        "mean_predicted": 0.02332758725392709,
+        "err": 0.08693423945426956,
+        "err_se": 0.4052832943135562,
+        "hit_rate": 0.7913745578168787,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.9103382428284779,
+    "avg_expo_by_bucket": {
+      "btc": 0.02798770873120753,
+      "nba": 0.003673554277056562,
+      "weather": 0.04099530794918559
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.8744630414119313,
+      "nba": 0.1640144073182195,
+      "weather": 0.11371363412296827
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 160.3
+  },
+  "S3_constblend_indep_halfKelly": {
+    "final_nav": 404.1000000000618,
+    "total_return": -0.9959589999999994,
+    "ann_log_growth": -7.30719913632182,
+    "sharpe_daily_ann": -2.3076801680217294,
+    "max_drawdown": -0.9977182045401601,
+    "cvar95_daily": 0.4711533194382608,
+    "n_buys": 37696,
+    "contracts": 3279719.0,
+    "fees": 30953.65,
+    "gross_bought": 1988548.31,
+    "avg_exposure_frac": 0.6077965746177888,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 2032.1900000000066,
+      "nba": -96958.67,
+      "weather": -4679.319999999999
+    },
+    "buys_by_bucket": {
+      "btc": 17383,
+      "nba": 5851,
+      "weather": 14462
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 17383,
+        "mean_realized": -0.011328769050050473,
+        "mean_predicted": 0.02456458305127092,
+        "err": -0.4611830384584666,
+        "err_se": 0.43534813379988296,
+        "hit_rate": 0.8496807225450153,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 5851,
+        "mean_realized": -0.3390347560685724,
+        "mean_predicted": 0.14984141746306132,
+        "err": -2.2626237912635254,
+        "err_se": 0.5011514714089451,
+        "hit_rate": 0.17330370876773202,
+        "n_days": 143
+      },
+      "weather": {
+        "n": 14462,
+        "mean_realized": -0.0006850693374914253,
+        "mean_predicted": 0.05257077116484084,
+        "err": -0.013031373181559822,
+        "err_se": 0.18829545893947058,
+        "hit_rate": 0.7315689392891717,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.645083621210891,
+    "avg_expo_by_bucket": {
+      "btc": 0.4447539151514313,
+      "nba": 0.028872281219541465,
+      "weather": 0.1341703782468161
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.9640226993076204,
+      "nba": 0.436819330620076,
+      "weather": 0.6919639377483365
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 184.3
+  },
+  "D1": {
+    "final_nav": 48413.92999999886,
+    "total_return": -0.5158607000000115,
+    "ann_log_growth": -0.9617604977926024,
+    "sharpe_daily_ann": -2.034106630078704,
+    "max_drawdown": -0.6208436437999137,
+    "cvar95_daily": 0.05809760367740159,
+    "n_buys": 29251,
+    "contracts": 2295229.0,
+    "fees": 22725.88,
+    "gross_bought": 1220280.09,
+    "avg_exposure_frac": 0.0644635500086337,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3974.9400000000005,
+      "nba": -47562.12,
+      "weather": -8217.679999999998
+    },
+    "buys_by_bucket": {
+      "btc": 9423,
+      "nba": 4167,
+      "weather": 15661
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 9423,
+        "mean_realized": -0.006418983524837577,
+        "mean_predicted": 0.027266073079654632,
+        "err": -0.23542016872342672,
+        "err_se": 0.43746596225945517,
+        "hit_rate": 0.8394354239626446,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4167,
+        "mean_realized": -0.3261788915686874,
+        "mean_predicted": 0.14264278653026835,
+        "err": -2.286683396355786,
+        "err_se": 0.5849156453694673,
+        "hit_rate": 0.1982241420686345,
+        "n_days": 151
+      },
+      "weather": {
+        "n": 15661,
+        "mean_realized": -0.00460536232218325,
+        "mean_predicted": 0.05967933907758658,
+        "err": -0.07716845382949053,
+        "err_se": 0.14315150089204534,
+        "hit_rate": 0.7370499968073558,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.528677436959957,
+    "avg_expo_by_bucket": {
+      "btc": 0.03446418438496475,
+      "nba": 0.007165112887659334,
+      "weather": 0.022834252736009624
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.08000487785386214,
+      "nba": 0.06566587809629874,
+      "weather": 0.07001972775033519
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1886.1
+  },
+  "D1+S5_no_risk_constraints": {
+    "final_nav": 8273.500000000027,
+    "total_return": -0.9172649999999998,
+    "ann_log_growth": -3.30420855733854,
+    "sharpe_daily_ann": -1.5968464281506776,
+    "max_drawdown": -0.9428105039312847,
+    "cvar95_daily": 0.28824345826310704,
+    "n_buys": 43820,
+    "contracts": 5073611.0,
+    "fees": 47290.1,
+    "gross_bought": 3386465.8200000003,
+    "avg_exposure_frac": 0.2932355888144864,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 13266.640000000009,
+      "nba": -97271.83,
+      "weather": -7806.449999999998
+    },
+    "buys_by_bucket": {
+      "btc": 21044,
+      "nba": 6512,
+      "weather": 16264
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 21044,
+        "mean_realized": -0.007690429807557802,
+        "mean_predicted": 0.02408851963391643,
+        "err": -0.319257053751437,
+        "err_se": 0.4033002679933646,
+        "hit_rate": 0.8533548754989546,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 6512,
+        "mean_realized": -0.3164387270793436,
+        "mean_predicted": 0.14433512642720173,
+        "err": -2.192388886283657,
+        "err_se": 0.5119428238323865,
+        "hit_rate": 0.19087837837837837,
+        "n_days": 150
+      },
+      "weather": {
+        "n": 16264,
+        "mean_realized": 0.0014635007571293889,
+        "mean_predicted": 0.05923586236537916,
+        "err": 0.024706329893573777,
+        "err_se": 0.1543175122194132,
+        "hit_rate": 0.7349938514510576,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.6500197345793576,
+    "avg_expo_by_bucket": {
+      "btc": 0.2187094204939835,
+      "nba": 0.019199936315992355,
+      "weather": 0.0553262320045105
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.9657495910303966,
+      "nba": 0.3712058147812708,
+      "weather": 0.2538500720364999
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 826.8
+  },
+  "D1+A4_rho0": {
+    "final_nav": 51417.939999998816,
+    "total_return": -0.4858206000000118,
+    "ann_log_growth": -0.8819439221045536,
+    "sharpe_daily_ann": -1.869637676503541,
+    "max_drawdown": -0.6026378948691675,
+    "cvar95_daily": 0.05776287609779006,
+    "n_buys": 29447,
+    "contracts": 2346340.0,
+    "fees": 23262.77,
+    "gross_bought": 1253104.52,
+    "avg_exposure_frac": 0.06325229418210003,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3012.5900000000015,
+      "nba": -43416.72,
+      "weather": -8396.719999999998
+    },
+    "buys_by_bucket": {
+      "btc": 9648,
+      "nba": 4207,
+      "weather": 15592
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 9648,
+        "mean_realized": -0.006687993613687007,
+        "mean_predicted": 0.026914787244838662,
+        "err": -0.24848770130886083,
+        "err_se": 0.43993887837273987,
+        "hit_rate": 0.8395522388059702,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4207,
+        "mean_realized": -0.30248737479609944,
+        "mean_predicted": 0.14280503132415842,
+        "err": -2.1181842963884945,
+        "err_se": 0.5592464232336999,
+        "hit_rate": 0.20560969812217733,
+        "n_days": 152
+      },
+      "weather": {
+        "n": 15592,
+        "mean_realized": -0.005931772816703469,
+        "mean_predicted": 0.05996378967385082,
+        "err": -0.09892258059350464,
+        "err_se": 0.13879878001366572,
+        "hit_rate": 0.7369125192406363,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5320862036351367,
+    "avg_expo_by_bucket": {
+      "btc": 0.03425138403855591,
+      "nba": 0.007120362623858522,
+      "weather": 0.021880547519685604
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.07881776476539185,
+      "nba": 0.06691545145138993,
+      "weather": 0.06864166357137474
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1886.1
+  },
+  "D1+A5_no_HHI": {
+    "final_nav": 49062.85999999872,
+    "total_return": -0.5093714000000128,
+    "ann_log_growth": -0.9441069155957107,
+    "sharpe_daily_ann": -1.9925497415897433,
+    "max_drawdown": -0.6155661303792213,
+    "cvar95_daily": 0.05786769134692005,
+    "n_buys": 29276,
+    "contracts": 2306445.0,
+    "fees": 22835.5,
+    "gross_bought": 1227936.1099999999,
+    "avg_exposure_frac": 0.06415859859516367,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3885.450000000001,
+      "nba": -46791.93,
+      "weather": -8249.449999999997
+    },
+    "buys_by_bucket": {
+      "btc": 9475,
+      "nba": 4168,
+      "weather": 15633
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 9475,
+        "mean_realized": -0.0065001660615696425,
+        "mean_predicted": 0.02720586767894921,
+        "err": -0.23892515167230655,
+        "err_se": 0.4382681956364213,
+        "hit_rate": 0.8393667546174143,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4168,
+        "mean_realized": -0.3229471074050622,
+        "mean_predicted": 0.14252407857414479,
+        "err": -2.265912613755693,
+        "err_se": 0.5838906886983255,
+        "hit_rate": 0.19889635316698656,
+        "n_days": 151
+      },
+      "weather": {
+        "n": 15633,
+        "mean_realized": -0.004937565315184707,
+        "mean_predicted": 0.05972982154433643,
+        "err": -0.08266499359151167,
+        "err_se": 0.1408155476362887,
+        "hit_rate": 0.7370907695260027,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5296797743006605,
+    "avg_expo_by_bucket": {
+      "btc": 0.03442163447896316,
+      "nba": 0.00713696142510218,
+      "weather": 0.02260000269109832
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.07990920717915748,
+      "nba": 0.06654195004392718,
+      "weather": 0.06942447369924624
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1863.2
+  },
+  "D1+A6_no_bucket_caps": {
+    "final_nav": 50025.38999999877,
+    "total_return": -0.4997461000000123,
+    "ann_log_growth": -0.9183475257686712,
+    "sharpe_daily_ann": -1.9306271337427467,
+    "max_drawdown": -0.6074168313214796,
+    "cvar95_daily": 0.05765629015642088,
+    "n_buys": 29368,
+    "contracts": 2330029.0,
+    "fees": 23079.559999999998,
+    "gross_bought": 1244182.37,
+    "avg_exposure_frac": 0.06361468292001357,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3866.7200000000003,
+      "nba": -45685.38,
+      "weather": -8374.739999999998
+    },
+    "buys_by_bucket": {
+      "btc": 9583,
+      "nba": 4177,
+      "weather": 15608
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 9583,
+        "mean_realized": -0.006744608599868384,
+        "mean_predicted": 0.027052631027691256,
+        "err": -0.24931433075638954,
+        "err_se": 0.4382168231773734,
+        "hit_rate": 0.8394031096733799,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4177,
+        "mean_realized": -0.3188276565023989,
+        "mean_predicted": 0.14265807747776166,
+        "err": -2.2349078449630695,
+        "err_se": 0.5890521571613122,
+        "hit_rate": 0.2001436437634666,
+        "n_days": 151
+      },
+      "weather": {
+        "n": 15608,
+        "mean_realized": -0.0056323718081024215,
+        "mean_predicted": 0.060059757333364126,
+        "err": -0.093779463290864,
+        "err_se": 0.13927873146739708,
+        "hit_rate": 0.7369900051255767,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5315613793933519,
+    "avg_expo_by_bucket": {
+      "btc": 0.03433385521706275,
+      "nba": 0.007124057484585898,
+      "weather": 0.02215677021836493
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.07921287571931099,
+      "nba": 0.06659791156008006,
+      "weather": 0.06935719899640103
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1881.7
+  },
+  "D1+A7_no_annualization": {
+    "final_nav": 48747.99999999893,
+    "total_return": -0.5125200000000107,
+    "ann_log_growth": -0.9526430591244543,
+    "sharpe_daily_ann": -2.0744363018075225,
+    "max_drawdown": -0.6172317918815169,
+    "cvar95_daily": 0.05685223089144133,
+    "n_buys": 29480,
+    "contracts": 2285457.0,
+    "fees": 22685.739999999998,
+    "gross_bought": 1226166.8599999999,
+    "avg_exposure_frac": 0.0640929480622579,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3749.0,
+      "nba": -46759.78,
+      "weather": -8460.009999999998
+    },
+    "buys_by_bucket": {
+      "btc": 9497,
+      "nba": 4351,
+      "weather": 15632
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 9497,
+        "mean_realized": -0.006526422331214164,
+        "mean_predicted": 0.027251993424294622,
+        "err": -0.23948421789196475,
+        "err_se": 0.43547740113296945,
+        "hit_rate": 0.839317679267137,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4351,
+        "mean_realized": -0.32865259257114443,
+        "mean_predicted": 0.1443734264000441,
+        "err": -2.2764064050158472,
+        "err_se": 0.552058811863099,
+        "hit_rate": 0.1969662146632958,
+        "n_days": 151
+      },
+      "weather": {
+        "n": 15632,
+        "mean_realized": -0.005451437705041841,
+        "mean_predicted": 0.05974611652959103,
+        "err": -0.09124338152324687,
+        "err_se": 0.14160748692566485,
+        "hit_rate": 0.7367540941658137,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5293579589838475,
+    "avg_expo_by_bucket": {
+      "btc": 0.03441513963751507,
+      "nba": 0.0071588877332343604,
+      "weather": 0.02251892069150847
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.08025674294656197,
+      "nba": 0.06479312087518829,
+      "weather": 0.06962873966224938
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1919.5
+  },
+  "D1+LOBO_weather_only": {
+    "final_nav": 94119.8899999986,
+    "total_return": -0.05880110000001393,
+    "ann_log_growth": -0.08034855877850552,
+    "sharpe_daily_ann": -1.198268790854188,
+    "max_drawdown": -0.10925913091008843,
+    "cvar95_daily": 0.007272362008793744,
+    "n_buys": 14302,
+    "contracts": 485374.0,
+    "fees": 5476.94,
+    "gross_bought": 345102.38,
+    "avg_exposure_frac": 0.0135775937846367,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "weather": -6261.2599999999975
+    },
+    "buys_by_bucket": {
+      "weather": 14302
+    },
+    "err_by_bucket": {
+      "weather": {
+        "n": 14302,
+        "mean_realized": -0.009192015552648763,
+        "mean_predicted": 0.05984786847404197,
+        "err": -0.15358968977542867,
+        "err_se": 0.14685083651328212,
+        "hit_rate": 0.7409411271150889,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 1.0,
+    "avg_expo_by_bucket": {
+      "weather": 0.0135775937846367
+    },
+    "max_expo_by_bucket": {
+      "weather": 0.0514814495409946
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 627.3
+  },
+  "D1+LOBO_nba_only": {
+    "final_nav": 54851.44999999988,
+    "total_return": -0.4514855000000012,
+    "ann_log_growth": -0.7964790461181356,
+    "sharpe_daily_ann": -2.198064149834179,
+    "max_drawdown": -0.5228238037931738,
+    "cvar95_daily": 0.05516778630633839,
+    "n_buys": 4244,
+    "contracts": 936574.0,
+    "fees": 8632.5,
+    "gross_bought": 176771.3,
+    "avg_exposure_frac": 0.009487462222550102,
+    "days": 275.2083333333333,
+    "pnl_by_bucket": {
+      "nba": -45148.549999999996
+    },
+    "buys_by_bucket": {
+      "nba": 4244
+    },
+    "err_by_bucket": {
+      "nba": {
+        "n": 4244,
+        "mean_realized": -0.31842623886898547,
+        "mean_predicted": 0.14306214804459105,
+        "err": -2.225789583207818,
+        "err_se": 0.5497292649373526,
+        "hit_rate": 0.19957587181903863,
+        "n_days": 151
+      }
+    },
+    "mean_true_hhi_when_invested": 1.0,
+    "avg_expo_by_bucket": {
+      "nba": 0.009487462222550102
+    },
+    "max_expo_by_bucket": {
+      "nba": 0.06723091901205441
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 563.1
+  },
+  "D1+LOBO_btc_only": {
+    "final_nav": 103123.22999999944,
+    "total_return": 0.03123229999999433,
+    "ann_log_growth": 0.04083197562531796,
+    "sharpe_daily_ann": 0.21511604494903003,
+    "max_drawdown": -0.1569748076509606,
+    "cvar95_daily": 0.025444203933841232,
+    "n_buys": 13639,
+    "contracts": 1549096.0,
+    "fees": 15124.63,
+    "gross_bought": 1270186.79,
+    "avg_exposure_frac": 0.0301803763740898,
+    "days": 274.9166666666667,
+    "pnl_by_bucket": {
+      "btc": -1997.0500000000025
+    },
+    "buys_by_bucket": {
+      "btc": 13639
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 13639,
+        "mean_realized": -0.00011663824668768897,
+        "mean_predicted": 0.023860960116810843,
+        "err": -0.004888246160954497,
+        "err_se": 0.4582518811160446,
+        "hit_rate": 0.8466163208446367,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 1.0,
+    "avg_expo_by_bucket": {
+      "btc": 0.0301803763740898
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.06437791992602769
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 669.5
+  },
+  "D1+R1_strict_fill": {
+    "final_nav": 51356.819999998894,
+    "total_return": -0.48643180000001107,
+    "ann_log_growth": -0.8835209040474433,
+    "sharpe_daily_ann": -1.8304688188910418,
+    "max_drawdown": -0.5949087418964262,
+    "cvar95_daily": 0.05664932259968136,
+    "n_buys": 34012,
+    "contracts": 2297674.0,
+    "fees": 22952.86,
+    "gross_bought": 1224336.4900000002,
+    "avg_exposure_frac": 0.05777567802032207,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": 3654.6000000000013,
+      "nba": -44412.22,
+      "weather": -8085.539999999998
+    },
+    "buys_by_bucket": {
+      "btc": 13505,
+      "nba": 4322,
+      "weather": 16185
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 13505,
+        "mean_realized": -0.0073053753103115545,
+        "mean_predicted": 0.026051554015380812,
+        "err": -0.2804199437008045,
+        "err_se": 0.4398964475252015,
+        "hit_rate": 0.8387263976305073,
+        "n_days": 275
+      },
+      "nba": {
+        "n": 4322,
+        "mean_realized": -0.3136123312437785,
+        "mean_predicted": 0.14539139318517513,
+        "err": -2.157021295231361,
+        "err_se": 0.5555845137940298,
+        "hit_rate": 0.2001388246182323,
+        "n_days": 148
+      },
+      "weather": {
+        "n": 16185,
+        "mean_realized": -0.008155042656356377,
+        "mean_predicted": 0.06106191722763266,
+        "err": -0.13355366203054517,
+        "err_se": 0.14988505012449246,
+        "hit_rate": 0.7348106271238801,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5435272249578129,
+    "avg_expo_by_bucket": {
+      "btc": 0.030991450654433147,
+      "nba": 0.006818922048577555,
+      "weather": 0.019965305317311374
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.07317684910873744,
+      "nba": 0.06798547178424322,
+      "weather": 0.0641972508965572
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 1920.5
+  },
+  "D1+R2_participation_25pct": {
+    "final_nav": 35312.9300000003,
+    "total_return": -0.646870699999997,
+    "ann_log_growth": -1.3801222886999012,
+    "sharpe_daily_ann": -2.3232838877759696,
+    "max_drawdown": -0.7174201210417149,
+    "cvar95_daily": 0.06263744900375416,
+    "n_buys": 20717,
+    "contracts": 3502089.0,
+    "fees": 35105.61,
+    "gross_bought": 1919731.95,
+    "avg_exposure_frac": 0.14553113599597695,
+    "days": 275.2916666666667,
+    "pnl_by_bucket": {
+      "btc": -4472.61,
+      "nba": -44583.65,
+      "weather": -16794.059999999994
+    },
+    "buys_by_bucket": {
+      "btc": 3636,
+      "nba": 2817,
+      "weather": 14264
+    },
+    "err_by_bucket": {
+      "btc": {
+        "n": 3636,
+        "mean_realized": -0.04176407288142051,
+        "mean_predicted": 0.04093691501508916,
+        "err": -1.0202056717274974,
+        "err_se": 0.33138260450995444,
+        "hit_rate": 0.7956545654565457,
+        "n_days": 273
+      },
+      "nba": {
+        "n": 2817,
+        "mean_realized": -0.2917266349078353,
+        "mean_predicted": 0.1440674114613557,
+        "err": -2.0249314674893517,
+        "err_se": 0.572322046150987,
+        "hit_rate": 0.2268370607028754,
+        "n_days": 150
+      },
+      "weather": {
+        "n": 14264,
+        "mean_realized": 0.007487056622897746,
+        "mean_predicted": 0.06321615605868428,
+        "err": 0.11843580960454834,
+        "err_se": 0.1578693574761061,
+        "hit_rate": 0.7314189568143578,
+        "n_days": 275
+      }
+    },
+    "mean_true_hhi_when_invested": 0.5184881277047096,
+    "avg_expo_by_bucket": {
+      "btc": 0.03943067256332832,
+      "nba": 0.01308525031098348,
+      "weather": 0.09301521312166514
+    },
+    "max_expo_by_bucket": {
+      "btc": 0.09794823050847999,
+      "nba": 0.07423906528979259,
+      "weather": 0.15707589581931214
+    },
+    "solve_fail_rate": 0.0,
+    "runtime_s": 2438.8
+  }
+}

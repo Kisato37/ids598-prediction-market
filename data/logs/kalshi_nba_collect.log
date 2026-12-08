@@ -1,0 +1,45 @@
+[16:32:14] KXNBAGAME: cutoff={'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'} events_to_fetch=1799
+[16:35:19] ERROR failed after retries: /markets {'event_ticker': 'KXNBAGAME-26NOV30DENDET', 'limit': 100}
+[16:35:34] ERROR failed after retries: /markets/trades {'cursor': 'EhIKEAcqgeaWmaWX-e-s_UdL7ZUaDAjyi7TYBhDQ0PrSAw', 'ticker': 'KXNBAGAME-26NOV30BOSDAL-BOS', 'min_ts': 1795658759, 'max_ts': 1796090400, 'limit': 1000}
+[16:37:57] 50/1799 events, 2550 requests, 7.4 req/s, last=KXNBAGAME-26NOV23MEMCHA mkts=2 trades=12178
+[16:40:25] ERROR failed after retries: /markets/trades {'cursor': 'EhIKEAcqJrsEeYdw7-0-HJb_T_0aCwj2w5PYBhDQnuUw', 'ticker': 'KXNBAGAME-26NOV23SASSAC-SAS', 'min_ts': 1795136794, 'max_ts': 1795492800, 'limit': 1000}
+[16:43:56] 100/1799 events, 5088 requests, 7.2 req/s, last=KXNBAGAME-26NOV15OKCSAC mkts=2 trades=19006
+[16:49:53] 150/1799 events, 7552 requests, 7.1 req/s, last=KXNBAGAME-26NOV11GSWHOU mkts=2 trades=55373
+[16:55:02] 200/1799 events, 9746 requests, 7.1 req/s, last=KXNBAGAME-26OCT30ORLTOR mkts=2 trades=4731
+[17:00:20] 250/1799 events, 11997 requests, 7.1 req/s, last=KXNBAGAME-26OCT25LALUTA mkts=2 trades=17549
+[17:05:55] 300/1799 events, 14404 requests, 7.1 req/s, last=KXNBAGAME-26OCT13INDOKC mkts=2 trades=8824
+[17:10:56] 350/1799 events, 17144 requests, 7.4 req/s, last=KXNBAGAME-26MAY26SASOKC mkts=2 trades=120058
+[17:15:02] 400/1799 events, 20087 requests, 7.8 req/s, last=KXNBAGAME-26APR25DENMIN mkts=2 trades=40563
+[17:17:40] 450/1799 events, 21934 requests, 8.0 req/s, last=KXNBAGAME-26APR10PHXLAL mkts=2 trades=17679
+[17:19:22] 500/1799 events, 23045 requests, 8.1 req/s, last=KXNBAGAME-26APR04DETPHI mkts=2 trades=14181
+[17:21:08] 550/1799 events, 24172 requests, 8.2 req/s, last=KXNBAGAME-26MAR29MIAIND mkts=2 trades=8774
+[17:22:48] 600/1799 events, 25219 requests, 8.3 req/s, last=KXNBAGAME-26MAR21PHIUTA mkts=2 trades=4896
+[17:24:25] 650/1799 events, 26245 requests, 8.4 req/s, last=KXNBAGAME-26MAR15UTASAC mkts=2 trades=18423
+[17:25:06] ERROR failed after retries: /historical/markets {'event_ticker': 'KXNBAGAME-26MAR24ORLCLE', 'limit': 100}
+[17:26:12] 700/1799 events, 27368 requests, 8.5 req/s, last=KXNBAGAME-26MAR09NYKLAC mkts=2 trades=20122
+[17:27:31] ERROR failed after retries: /historical/markets {'event_ticker': 'KXNBAGAME-26MAR15DETTOR', 'limit': 100}
+[17:28:06] 750/1799 events, 28609 requests, 8.5 req/s, last=KXNBAGAME-26MAR02BOSMIL mkts=2 trades=29138
+[17:29:49] 800/1799 events, 29761 requests, 8.6 req/s, last=KXNBAGAME-26FEB24NYKCLE mkts=2 trades=14711
+[17:31:48] 850/1799 events, 31079 requests, 8.7 req/s, last=KXNBAGAME-26FEB11SASGSW mkts=2 trades=39768
+[17:32:55] ERROR failed after retries: /markets {'event_ticker': 'KXNBAGAME-26FEB23SACMEM', 'limit': 100}
+[17:33:42] 900/1799 events, 32393 requests, 8.8 req/s, last=KXNBAGAME-26FEB04OKCSAS mkts=2 trades=22217
+[17:35:28] 950/1799 events, 33553 requests, 8.8 req/s, last=KXNBAGAME-26JAN29CHADAL mkts=2 trades=6663
+[17:37:15] 1000/1799 events, 34729 requests, 8.9 req/s, last=KXNBAGAME-26JAN22CHIMIN mkts=2 trades=5496
+[17:39:02] 1050/1799 events, 35846 requests, 8.9 req/s, last=KXNBAGAME-26JAN15UTADAL mkts=2 trades=6432
+[17:39:42] ERROR failed after retries: /historical/markets {'event_ticker': 'KXNBAGAME-26JAN24BOSCHI', 'limit': 100}
+[17:40:45] 1100/1799 events, 36974 requests, 9.0 req/s, last=KXNBAGAME-26JAN11NOPORL mkts=2 trades=5173
+[17:42:25] 1150/1799 events, 38022 requests, 9.0 req/s, last=KXNBAGAME-26JAN02OKCGSW mkts=2 trades=13219
+[17:44:01] 1200/1799 events, 39013 requests, 9.1 req/s, last=KXNBAGAME-25DEC27CLEHOU mkts=2 trades=4444
+[17:45:43] 1250/1799 events, 40103 requests, 9.1 req/s, last=KXNBAGAME-25DEC21SASWAS mkts=2 trades=4756
+[17:51:27] 1300/1799 events, 41175 requests, 8.7 req/s, last=KXNBAGAME-25DEC08SASNOP mkts=2 trades=8360
+[17:51:33] ERROR failed after retries: /markets {'event_ticker': 'KXNBAGAME-25DEC23TORMIA', 'limit': 100}
+[17:57:20] 1350/1799 events, 42002 requests, 8.2 req/s, last=KXNBAGAME-25DEC01DALDEN mkts=2 trades=5176
+[18:02:35] 1400/1799 events, 42854 requests, 7.9 req/s, last=KXNBAGAME-25NOV25ORLPHI mkts=2 trades=12728
+[18:07:38] 1450/1799 events, 43831 requests, 7.7 req/s, last=KXNBAGAME-25NOV18MEMSAS mkts=2 trades=8868
+[18:11:05] 1500/1799 events, 44785 requests, 7.6 req/s, last=KXNBAGAME-25NOV11DENSAC mkts=2 trades=13336
+[18:16:18] 1550/1799 events, 45678 requests, 7.3 req/s, last=KXNBAGAME-25NOV05MINNYK mkts=2 trades=7656
+[18:20:54] 1600/1799 events, 46594 requests, 7.1 req/s, last=KXNBAGAME-25OCT29ATLBKN mkts=2 trades=4786
+[18:24:59] 1650/1799 events, 47417 requests, 7.0 req/s, last=KXNBAGAME-25OCT24MILTOR mkts=2 trades=10998
+[18:28:03] 1700/1799 events, 48186 requests, 6.9 req/s, last=KXNBAGAME-25OCT10UTASAS mkts=2 trades=816
+[18:29:43] 1750/1799 events, 49231 requests, 7.0 req/s, last=KXNBAGAME-25MAY26OKCMIN mkts=2 trades=15682
+[18:30:55] finished

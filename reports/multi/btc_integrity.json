@@ -1,0 +1,46 @@
+{
+  "n_events": 698,
+  "n_markets": 37945,
+  "markets_per_event": {
+    "40": 378,
+    "49": 1,
+    "50": 91,
+    "59": 1,
+    "60": 2,
+    "70": 3,
+    "80": 219,
+    "87": 1,
+    "100": 1,
+    "130": 1
+  },
+  "strike_types": {
+    "greater": 37945
+  },
+  "strikes_inferred": 24,
+  "events_ladder": 1.0,
+  "close_is_17_ET": 1.0,
+  "results_monotone_in_strike": 1.0,
+  "coinbase_vs_kalshi_result_agreement": 0.9989194887336935,
+  "agreement_within_0.2pct_of_strike": 0.935126582278481,
+  "n_markets_within_0.2pct": 632,
+  "brti_minus_coinbase_bp": {
+    "count": 694.0,
+    "mean": 0.14,
+    "std": 3.61,
+    "min": -47.23,
+    "25%": -1.2,
+    "50%": 0.28,
+    "75%": 1.71,
+    "max": 13.91
+  },
+  "api_source_counts": {
+    "historical": 33235,
+    "live": 4710
+  },
+  "snapshot_rows": 952281,
+  "in_window_rows": 909040,
+  "target_dates": [
+    "2025-01-01",
+    "2026-11-30"
+  ]
+}

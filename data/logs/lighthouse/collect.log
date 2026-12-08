@@ -1,0 +1,13 @@
+[03:46:27] KXBTCD: cutoff={'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'} events_to_fetch=279
+[03:53:07] 10/279 events, 1676 requests, 70 throttled, 4.2 req/s, last=KXBTCD-26SEP2817 mkts=80 trades=62624
+[04:01:43] 20/279 events, 3583 requests, 163 throttled, 3.9 req/s, last=KXBTCD-26SEP1617 mkts=80 trades=40654
+[04:06:14] 30/279 events, 4549 requests, 211 throttled, 3.8 req/s, last=KXBTCD-26SEP0617 mkts=80 trades=20295
+[04:13:59] 40/279 events, 6305 requests, 290 throttled, 3.8 req/s, last=KXBTCD-26AUG2317 mkts=80 trades=24480
+[04:18:34] 50/279 events, 7408 requests, 336 throttled, 3.8 req/s, last=KXBTCD-26AUG2217 mkts=80 trades=30473
+[04:23:33] 60/279 events, 8581 requests, 386 throttled, 3.9 req/s, last=KXBTCD-26AUG0617 mkts=80 trades=21837
+[04:30:30] 70/279 events, 10103 requests, 460 throttled, 3.8 req/s, last=KXBTCD-26JUL2717 mkts=80 trades=25816
+[04:38:01] 80/279 events, 11963 requests, 529 throttled, 3.9 req/s, last=KXBTCD-26JUL1617 mkts=80 trades=23932
+[04:42:31] 90/279 events, 13048 requests, 570 throttled, 3.9 req/s, last=KXBTCD-26JUL0917 mkts=80 trades=34982
+[04:51:39] 100/279 events, 15226 requests, 660 throttled, 3.9 req/s, last=KXBTCD-26JUN2817 mkts=80 trades=33616
+[04:57:40] 110/279 events, 16710 requests, 720 throttled, 3.9 req/s, last=KXBTCD-26JUN1317 mkts=80 trades=27486
+[05:04:51] 120/279 events, 18170 requests, 797 throttled, 3.9 req/s, last=KXBTCD-26JUN1217 mkts=50 trades=43601
