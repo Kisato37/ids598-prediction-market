@@ -148,7 +148,9 @@ def list_settled_events(client: KalshiClient, series: str) -> list[dict]:
 
 
 def fetch_event_bundle(client: KalshiClient, series: str, event_ticker: str, cutoff: dict,
-                       trades_end_ts: int, skip_zero_volume: bool = False) -> dict:
+                       trades_end_ts: int, skip_zero_volume: bool = False, data_start_ts: int | None = None) -> dict:
+    """data_start_ts: optional first timestamp of candles/trades (long-lived markets need only their
+    decision window, not the full listing period)."""
     live = client.paginate("/markets", "markets", event_ticker=event_ticker, limit=100)
     hist = client.paginate("/historical/markets", "markets", event_ticker=event_ticker, limit=100)
     markets = {}
@@ -166,6 +168,8 @@ def fetch_event_bundle(client: KalshiClient, series: str, event_ticker: str, cut
             bundle["candles"][tk], bundle["trades"][tk] = [], []
             continue
         o, c = to_ts(m["open_time"]), to_ts(m["close_time"])
+        if data_start_ts is not None:
+            o = max(o, int(data_start_ts))
         # 1-minute candles over the full market life (<= 5,000 per request)
         candles, start = [], o
         while start < c:
@@ -198,7 +202,8 @@ def fetch_event_bundle(client: KalshiClient, series: str, event_ticker: str, cut
 
 
 def collect_series(series: str, start: date, end: date, trades_end_fn, workers: int = 6, rate: float = 4.6,
-                   log=print, event_filter=None, skip_zero_volume: bool = False) -> None:
+                   log=print, event_filter=None, skip_zero_volume: bool = False, target_date_fn=None,
+                   data_start_fn=None) -> None:
     """Generic collector for one series. trades_end_fn(event_ticker, markets) -> unix ts after which
     trade prints are not needed (end of decision window + fill-check buffer). event_filter(event_ticker)
     -> bool restricts which events are fetched (e.g. only the daily 17:00 ET BTC event)."""
@@ -211,7 +216,7 @@ def collect_series(series: str, start: date, end: date, trades_end_fn, workers: 
         json.dump(evs, f)
     jobs = []
     for ev in evs:
-        td = event_target_date(ev["event_ticker"])
+        td = (target_date_fn or event_target_date)(ev["event_ticker"])
         path = outdir / f"{ev['event_ticker']}.json.gz"
         if td is None or not (start <= td <= end) or path.exists():
             continue
@@ -225,7 +230,8 @@ def collect_series(series: str, start: date, end: date, trades_end_fn, workers: 
         live = client.paginate("/markets", "markets", event_ticker=et, limit=100)
         hist = client.paginate("/historical/markets", "markets", event_ticker=et, limit=100)
         t_end = trades_end_fn(et, live or hist)
-        b = fetch_event_bundle(client, series, et, cutoff, t_end, skip_zero_volume)
+        d0 = data_start_fn(et, live or hist) if data_start_fn is not None else None
+        b = fetch_event_bundle(client, series, et, cutoff, t_end, skip_zero_volume, d0)
         tmp = path.with_suffix(".tmp")
         with gzip.open(tmp, "wt") as f:
             json.dump(b, f)

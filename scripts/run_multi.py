@@ -1,7 +1,8 @@
-"""Three inner buckets in three macro buckets: weather (city daily highs), NBA game winners (Sports) and
-BTC daily 17:00 ET above/below ladder (Financials).
+"""Four inner buckets in four macro buckets: weather (city daily highs), NBA game winners (Sports),
+BTC daily 17:00 ET above/below ladder (Financials) and FOMC rate decisions (Economics, the long-horizon bucket).
 Requires data/clean/snapshots_priced.parquet (run_slice.py), data/clean/nba/snapshots_priced.parquet
-(run_nba.py) and data/clean/btc/snapshots_priced.parquet (run_btc.py).
+(run_nba.py), data/clean/btc/snapshots_priced.parquet (run_btc.py) and data/clean/fomc/snapshots_priced.parquet
+(run_fomc.py).
 
     python scripts/run_multi.py [--from combine|calibrate|test|report]
 """
@@ -22,12 +23,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pm import backtest, btc_data, build, emos, evaluate, nba_data, pricing, risk  # noqa: E402
+from pm import backtest, btc_data, build, emos, evaluate, fomc_data, nba_data, pricing, risk  # noqa: E402
 from pm.config import CLEAN, REPORTS, load_config  # noqa: E402
 from pm.csk import CSKOptions  # noqa: E402
 
 STAGES = ["combine", "calibrate", "test", "report"]
-BUCKETS = ("weather", "nba", "btc")
+BUCKETS = ("weather", "nba", "btc", "fomc")
 OUT = REPORTS / "multi"
 KEEP = ["t", "ticker", "event", "bucket", "macro", "city", "in_window", "target_date", "month", "close_ts", "sched_close_ts",
         "settle_ts",
@@ -51,15 +52,21 @@ def stage_combine(cfg):
         x["cluster_key"] = x["target_date"].astype(str)          # one common factor per date
     iso = pd.to_datetime(c["target_date"]).dt.isocalendar()
     c["cluster_key"] = iso["year"].astype(str) + "-W" + iso["week"].astype(str).str.zfill(2)  # one per ISO week
-    snap = pd.concat([w[KEEP], n[KEEP], c[KEEP]], ignore_index=True)
+    f = fomc_data.read("snapshots_priced").assign(bucket="fomc", macro="Economics")
+    f["event_is_ladder"] = False
+    f["cluster_key"] = f["event"]          # one meeting per cluster: rho is not identifiable
+    snap = pd.concat([w[KEEP], n[KEEP], c[KEEP], f[KEEP]], ignore_index=True)
     wm, nm, cm = build.read("markets"), nba_data.read("markets"), btc_data.read("markets")
+    fm = fomc_data.read("markets")
     nba_c = nm[["ticker", "event"]].assign(cat=nm["is_home"].astype(int))  # away=0, home=1
     nba_c = nba_c.assign(cat_hi=nba_c["cat"], n_cat=2)
-    cats = pd.concat([risk.category_order(wm), nba_c, risk.ladder_order(cm)], ignore_index=True)
+    fomc_c = fm[["ticker", "event", "cat"]].assign(cat_hi=fm["cat"], n_cat=len(fomc_data.CATS))  # cut>25 .. hike>25
+    cats = pd.concat([risk.category_order(wm), nba_c, risk.ladder_order(cm), fomc_c], ignore_index=True)
     cats = cats[["ticker", "cat", "cat_hi", "n_cat"]]
     wm["sched_close_ts"] = wm["close_ts"]
     cols = ["ticker", "result", "settlement_value", "close_ts", "sched_close_ts", "settle_ts", "target_date"]
-    mk = pd.concat([wm[cols].assign(bucket="weather"), nm[cols].assign(bucket="nba"), cm[cols].assign(bucket="btc")])
+    mk = pd.concat([wm[cols].assign(bucket="weather"), nm[cols].assign(bucket="nba"), cm[cols].assign(bucket="btc"),
+                    fm[cols].assign(bucket="fomc")])
     (CLEAN / "multi").mkdir(parents=True, exist_ok=True)
     snap.to_parquet(CLEAN / "multi" / "snapshots.parquet", index=False)
     cats.to_parquet(CLEAN / "multi" / "cats.parquet", index=False)
@@ -81,7 +88,9 @@ def load(start: str | None = None, end: str | None = None):
 
 def canonical_time(bucket, ev_rows, cfg):
     """Snapshot used for PIT/rho: weather 06:00 LST on the target day; NBA 2 h before tip-off;
-    BTC 6 h before the 17:00 ET settlement."""
+    BTC 6 h before the 17:00 ET settlement; FOMC 24 h before the market close."""
+    if bucket == "fomc":
+        return ev_rows["sched_close_ts"].iloc[0] - 24 * 3600
     if bucket == "btc":
         return ev_rows["sched_close_ts"].iloc[0] - 6 * 3600
     if bucket == "weather":
@@ -147,7 +156,7 @@ def _run_spec(args):
     nav = res["nav"]
     ex = [c for c in nav.columns if c.startswith("expo_")]
     if ex:
-        macro = {"expo_weather": "Weather", "expo_nba": "Sports", "expo_btc": "Financials"}
+        macro = {"expo_weather": "Weather", "expo_nba": "Sports", "expo_btc": "Financials", "expo_fomc": "Economics"}
         xm = nav[ex].rename(columns=macro).T.groupby(level=0).sum().T
         tot = xm.sum(axis=1)
         hhi = ((xm.div(tot.where(tot > 0), axis=0)) ** 2).sum(axis=1)
@@ -207,7 +216,8 @@ def stage_report(cfg):
     ok = snap["in_window"] & pricing.valid_quotes(snap)
     cols = {"P0_market_mid": "mid", "P1_market_calibrated": "p_mkt_cal", "P2_model": "p_mod",
             "P3_constant_blend": "q_const", "P4_EB_fusion": "q_fused_raw"}
-    lines = ["# Three-bucket run — Weather (city highs) + Sports (NBA) + Financials (BTC 17:00 ET ladder)", "",
+    lines = ["# Four-bucket run — Weather (city highs) + Sports (NBA) + Financials (BTC 17:00 ET ladder) + "
+             "Economics (FOMC decisions, long horizon)", "",
              f"Generated {time.strftime('%Y-%m-%d %H:%M')}. Validation {d['valid_start']}→{d['valid_end']}, "
              f"test {d['test_start']}→{d['test_end']}. $100k, mark-to-bid NAV.", ""]
     for b in BUCKETS:
@@ -219,7 +229,8 @@ def stage_report(cfg):
             tab.to_csv(OUT / f"predictive_{b}_{name}.csv", index=False)
             lines += [f"## Predictive accuracy — {b}, {name}", _md(tab), ""]
     for f in ("nba_integrity.json", "nba_model_skill.json", "nba_fusion_coefficients.json", "btc_integrity.json",
-              "btc_model_skill.json", "btc_fusion_coefficients.json", "tuned.json"):
+              "btc_model_skill.json", "btc_fusion_coefficients.json", "fomc_integrity.json", "fomc_model_skill.json",
+              "fomc_fusion_coefficients.json", "tuned.json"):
         if (OUT / f).exists():
             lines += [f"## {f}", "```", json.dumps(json.load(open(OUT / f)), indent=1, default=float)[:6000], "```", ""]
     res = json.load(open(OUT / "test_results.json"))

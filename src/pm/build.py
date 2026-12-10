@@ -22,6 +22,13 @@ def build_kalshi(cfg: dict) -> dict[str, pd.DataFrame]:
     return build_kalshi_series([(city, cc["series"]) for city, cc in cfg["cities"].items()])
 
 
+def _num_or_nan(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return np.nan
+
+
 def build_kalshi_series(series_list: list[tuple[str, str]], files: dict | None = None) -> dict[str, pd.DataFrame]:
     """series_list: [(label, series_ticker)]; label goes into the `city` column (e.g. 'NY' or 'NBA').
     files: optional {series: [paths]} to parse only a subset (batch builds of large series)."""
@@ -48,7 +55,7 @@ def build_kalshi_series(series_list: list[tuple[str, str]], files: dict | None =
                     settlement_value=_f(m.get("settlement_value_dollars")),
                     volume=_f(m["volume_fp"] if m.get("volume_fp") is not None else m.get("volume")), rules_source=src, api_source=m["_source"],
                     expected_exp_ts=to_ts(m["expected_expiration_time"]) if m.get("expected_expiration_time") else np.nan,
-                    expiration_value=_f(m["expiration_value"]) if m.get("expiration_value") not in (None, "") else np.nan,
+                    expiration_value=_num_or_nan(m.get("expiration_value")),  # text label for FOMC events
                     team=m["ticker"].rsplit("-", 1)[-1] if m.get("strike_type") in (None, "structured") else None))
                 for c in b["candles"].get(m["ticker"], []):
                     # archive candles use open/close/volume; live candles use *_dollars / *_fp names

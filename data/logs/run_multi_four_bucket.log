@@ -1,0 +1,22 @@
+[04:30:04] === multi calibrate
+[04:30:22] rho: {'btc': {'rho': 0.0, 'rho_se': 0.010890462951291707, 'identified': True, 'mean_eta': -0.06401082480333901, 'sd_eta': 0.9288256937101467, 'n_events': 243, 'n_clusters': 35}, 'fomc': {'rho': 0.0, 'rho_se': nan, 'identified': False, 'mean_eta': -0.22780498030902904, 'sd_eta': 0.7105195732192394, 'n_events': 7, 'n_clusters': 7}, 'nba': {'rho': 0.0048953592204627775, 'rho_se': 0.011874693580447166, 'identified': True, 'mean_eta': 0.0134040575237243, 'sd_eta': 1.021398184613578, 'n_events': 894, 'n_clusters': 122}, 'weather': {'rho': 0.012065645799625555, 'rho_se': 0.021849451760259084, 'identified': True, 'mean_eta': 0.01235794392070717, 'sd_eta': 0.9373275628114308, 'n_events': 972, 'n_clusters': 243}}
+[05:23:53] calibrate: lambda={'btc': 0.0, 'fomc': 0.0, 'nba': 0.0, 'weather': 0.0} err={'btc': (-0.014, 3493), 'fomc': (-1.447, 137), 'nba': (-0.991, 5590), 'weather': (0.111, 9396)}
+[05:23:53] === multi test
+[05:29:08] test S*_full: growth=0.0000 mdd=0.0000 buys={} pnl={}
+[05:29:50] test S1_model_only_indep_halfKelly: growth=-13.3782 mdd=-1.0000 buys={'btc': 4205, 'fomc': 223, 'nba': 3769, 'weather': 6960} pnl={'btc': -3782, 'fomc': -1703, 'nba': -92792, 'weather': -1719}
+[05:29:50] test S2_mktcal_indep_halfKelly: growth=-1.7482 mdd=-0.8312 buys={'btc': 3716, 'fomc': 543, 'nba': 3403, 'weather': 21808} pnl={'btc': 5206, 'fomc': -8169, 'nba': -65846, 'weather': -4471}
+[05:29:50] test S3_constblend_indep_halfKelly: growth=-7.9120 mdd=-0.9985 buys={'btc': 11241, 'fomc': 369, 'nba': 4314, 'weather': 8317} pnl={'btc': -1354, 'fomc': -3822, 'nba': -93112, 'weather': -1457}
+[06:57:32] test D1: growth=-0.9560 mdd=-0.6230 buys={'btc': 9344, 'fomc': 437, 'nba': 4227, 'weather': 15738} pnl={'btc': 5357, 'fomc': -1025, 'nba': -47026, 'weather': -8714}
+[06:57:32] test D1+S5_no_risk_constraints: growth=-6.7538 mdd=-0.9966 buys={'btc': 11509, 'fomc': 426, 'nba': 4585, 'weather': 9633} pnl={'btc': -1103, 'fomc': -4878, 'nba': -88930, 'weather': -4479}
+[06:57:32] test D1+A4_rho0: growth=-0.9325 mdd=-0.6196 buys={'btc': 9403, 'fomc': 441, 'nba': 4206, 'weather': 15656} pnl={'btc': 5356, 'fomc': -823, 'nba': -46092, 'weather': -8978}
+[06:57:32] test D1+A5_no_HHI: growth=-0.9514 mdd=-0.6244 buys={'btc': 9347, 'fomc': 439, 'nba': 4219, 'weather': 15738} pnl={'btc': 5367, 'fomc': -842, 'nba': -47073, 'weather': -8690}
+[06:57:32] test D1+A6_no_bucket_caps: growth=-0.9359 mdd=-0.6169 buys={'btc': 9401, 'fomc': 443, 'nba': 4223, 'weather': 15719} pnl={'btc': 5432, 'fomc': -1002, 'nba': -46373, 'weather': -8721}
+[06:57:32] test D1+A7_no_annualization: growth=-0.9698 mdd=-0.6269 buys={'btc': 9320, 'fomc': 453, 'nba': 4424, 'weather': 15752} pnl={'btc': 5692, 'fomc': -826, 'nba': -48111, 'weather': -8668}
+[06:57:32] test D1+LOBO_weather_only: growth=-0.0861 mdd=-0.1140 buys={'weather': 14280} pnl={'weather': -6296}
+[06:57:32] test D1+LOBO_nba_only: growth=-0.8672 mdd=-0.5479 buys={'nba': 4237} pnl={'nba': -47997}
+[06:57:32] test D1+LOBO_btc_only: growth=0.0415 mdd=-0.1570 buys={'btc': 13639} pnl={'btc': 3175}
+[06:57:32] test D1+LOBO_fomc_only: growth=-0.0130 mdd=-0.0531 buys={'fomc': 461} pnl={'fomc': -860}
+[06:57:36] test D1+R1_strict_fill: growth=-1.0300 mdd=-0.6384 buys={'btc': 12748, 'fomc': 318, 'nba': 4385, 'weather': 16475} pnl={'btc': 4496, 'fomc': -957, 'nba': -48929, 'weather': -8659}
+[07:06:44] test D1+R2_participation_25pct: growth=-1.1910 mdd=-0.6663 buys={'btc': 3709, 'fomc': 274, 'nba': 2936, 'weather': 14608} pnl={'btc': 3346, 'fomc': -1998, 'nba': -43037, 'weather': -17619}
+[07:06:44] === multi report
+[07:06:52] report written

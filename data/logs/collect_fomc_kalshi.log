@@ -1,0 +1,5 @@
+[04:05:11] KXFEDDECISION: cutoff={'market_positions_last_updated_ts': '2026-10-09T00:00:00Z', 'market_settled_ts': '2026-10-09T00:00:00Z', 'orders_updated_ts': '2026-11-24T00:00:00Z', 'trades_created_ts': '2026-10-09T00:00:00Z'} events_to_fetch=29
+[04:12:37] 10/29 events, 2346 requests, 8 throttled, 5.3 req/s, last=KXFEDDECISION-25OCT mkts=5 trades=32637
+[04:15:15] 20/29 events, 3068 requests, 13 throttled, 5.1 req/s, last=FEDDECISION-24JUL mkts=5 trades=910
+[04:17:21] 29/29 events, 3604 requests, 16 throttled, 4.9 req/s, last=FEDDECISION-23JUN mkts=5 trades=3152
+[04:17:21] finished

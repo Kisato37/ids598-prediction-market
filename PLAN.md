@@ -284,7 +284,7 @@ Same splits as the slice: validation 2025-07 → 2026-02, test 2026-03 → 2026-
 - ρ snapshot 6 h before settlement; clusters = ISO week (one event per day, so date clusters would be singletons).
 - Only one BTC event is open for decisions at any time.
 
-#### 0.4.1 Three-bucket results (2026-12-07; full output in `reports/multi/SUMMARY.md`)
+#### 0.4.1 Three-bucket results (2026-12-07; full output in `reports/multi_three_bucket/SUMMARY.md`)
 
 Same splits as before: validation 2025-07 → 2026-02, test 2026-03 → 2026-11, $100k, mark-to-bid NAV. The two-bucket outputs are archived in `reports/multi_two_bucket/`. The first three-bucket run, made before the end-of-data settlement fix (D-B11), is in `reports/multi_three_bucket_unsettled_end/`; the fix moved weather P&L by at most $0.5k and BTC-only P&L from −$2.0k to +$3.2k. In every run, final NAV now equals bankroll plus the sum of cash flows, with no open positions.
 
@@ -371,6 +371,122 @@ Same splits as before: validation 2025-07 → 2026-02, test 2026-03 → 2026-11,
 - BTC shows that a **market-side calibration** can beat Kalshi's mid out of sample (t ≈ −5), even though the free domain model only ties it. The edge is a favorite–longshot correction. Dollar-weighted and net of fees and spread, it realized only +2.3% (validation) and +0.6% (test D1) per dollar, against about 2.5% predicted.
 - The pre-registered unit-stake ERR gate keeps the system out of all three buckets. This is conservative and costs nothing here, since the BTC diagnostic profit is not significant. NBA remains the bucket where the gate and the hard caps prevent large losses.
 - Cross-bucket constraints (HHI, bucket caps, ρ) are still slack at $100k. The binding protections are the per-market/per-event caps and CVaR.
+
+### 0.5 Fourth inner bucket — FOMC rate decisions, the long-horizon bucket (v1.4, 2026-12-08)
+
+**Why FOMC (`KXFEDDECISION`).**
+- The owner asked for a long-horizon bucket and chose FOMC (O6). It is the fourth macro bucket (Economics).
+- The other three buckets settle within a day. FOMC markets are listed 26–394 days before the meeting (median 49), so this is the first bucket where the duration annualization of §3.3.2 can matter.
+- Each meeting is one **partition event** with five markets: cut > 25 bp (C26), cut 25 bp (C25), hold (H0), hike 25 bp (H25), hike > 25 bp (H26).
+
+**Kalshi data.**
+- 29 meetings, 2023-05-03 → 2026-10-28, and 135 markets. Every market closes about 5 minutes before the 2 pm ET statement.
+- Only the last 91 days before close are downloaded. Decisions are made from close − 90 d to close − 1 h.
+- Six 2023–2024 events have only 3–4 markets (no "> 25 bp" options yet). They are used to train calibration and fusion, but are never traded, because the event is not a full partition.
+- Integrity: exactly one YES per event; every meeting is in the Fed calendar; Kalshi results agree with FRED-derived decisions for 29/29 meetings; in-window quote coverage 99.99%.
+- Outcomes: 20 holds, 5 cuts of 25 bp, 3 hikes of 25 bp, 1 cut > 25 bp.
+- Fees: `quadratic_with_maker_fees`, multiplier 1, no fee changes (checked 2026-12-08). The backtest only takes, so θ = 0.07 applies unchanged.
+
+**External data (free, key-less).**
+- FRED: 4-week, 3-month and 6-month T-bill yields (`DTB4WK`, `DTB3`, `DTB6`) and the target rate/range (`DFEDTAR`, `DFEDTARU`, `DFEDTARL`).
+- Federal Reserve meeting calendars (current page and 1994–2020 historical pages). Only scheduled meetings are kept.
+- A FRED value for day d counts as available at 21:00 UTC on the next business day.
+
+**Private model.**
+- An ordered logit over the five categories. Features at time t:
+  - T-bill yields minus the current target midpoint (s4, s3, s6);
+  - s4 again, only when no meeting lies between t and the target meeting (s4_next);
+  - the number of meetings in between;
+  - the sign of the last announced decision (prev);
+  - log horizon.
+- The label is the change in the target midpoint from the day before the meeting to two days after.
+- Training: 202 scheduled meetings since 2001-08, one row per day within 90 days of each meeting, each meeting weighted equally. Walk-forward refit by month with a 2-day embargo.
+- Out of sample (150 meetings, 2008 onward): log loss 0.70 vs 1.03 for the base rate (0.53 vs 0.78 excluding 2022); the most likely category is right 77% of the time.
+
+**Look-ahead rule for long-lived markets.** Fits are indexed by the month of the decision time t, not by the meeting month. A market traded in March for a June meeting therefore uses a model, calibration and fusion trained only on meetings settled before March.
+
+**Risk wiring.**
+- Orientation = tighter policy (higher category).
+- ρ snapshot 24 h before close; clusters = events. With only 7 validation-period events, ρ is not identified and falls back to 0.
+- Payout lag after the scheduled close: 2.4 h.
+
+#### 0.5.1 Four-bucket results (2026-12-08; full output in `reports/multi/SUMMARY.md`)
+
+Same splits as before: validation 2025-07 → 2026-02 (5 FOMC meetings), test 2026-03 → 2026-11 (6 meetings). The three-bucket outputs are archived in `reports/multi_three_bucket/`. In every run, final NAV equals bankroll plus the sum of cash flows, and the solve failure rate is 0.
+
+**Micro (RQ1) — FOMC.**
+
+| FOMC forecast | Validation log loss | Test log loss | Test Δ vs mid (t, date-clustered) |
+|---|---|---|---|
+| Market mid (P0) | 0.1607 | 0.1454 | — |
+| Calibrated market (P1) | 0.0903 | 0.1179 | −0.0299 (−1.3) |
+| Rate model (P2) | 0.6450 | 0.2311 | +0.0798 (+1.7) |
+| Constant blend (P3) | 0.1631 | 0.1184 | −0.0294 (−1.3) |
+| EB fusion (P4) | 0.1541 | 0.1209 | −0.0271 (−1.1) |
+
+- As in the other buckets, the free model alone is much worse than the mid. The gain comes from recalibrating the market.
+- Only 5 and 6 independent meetings drive these numbers. The date-clustered t-statistics treat days as independent and so overstate significance; the test improvement is not significant.
+- Weather, NBA and BTC predictive results are unchanged.
+
+**Macro (RQ2).**
+- In D1, FOMC exposure averages 4.1% of NAV and peaks at 9.6%. In the FOMC-only run, each event ends with a cost basis of $2.5k–4.8k, close to the per-event cap u_evt = 4% (hard limit 6%). The per-event cap is what limits FOMC; the 15% bucket cap and the 30% macro cap do not bind.
+- A5 (no HHI) and A6 (no bucket caps) change log growth by less than 0.03. True HHI when invested falls to 0.39 (0.53 with three buckets).
+- ρ̂ moved for the two buckets that come after FOMC in the processing order: weather 0.000 → 0.012 (SE 0.013 → 0.022) and NBA 0.013 → 0.005. The data for those buckets did not change. The randomized-PIT draws share one random stream, and inserting FOMC shifted the draws for NBA and weather (§0.4.1). The per-bucket seeds deferred in O5 were **not** added before this run. All values stay within one SE of 0, but the weather-only and NBA-only LOBO results move with them (below).
+
+**Temporal (RQ3) — the long-horizon question.**
+- Validation ERR at λ = 1:
+
+  | Bucket | ERR (SE) | Triggered trades | Realized vs predicted per $ (unit stake) | Hit rate | λ |
+  |---|---|---|---|---|---|
+  | FOMC | −1.45 (0.89) | 137 | −13.4% vs +9.3% | 72.3% | 0 |
+  | BTC | −0.01 (0.64) | 3,493 | −0.0% vs +2.6% | 84.1% | 0 |
+  | NBA | −0.99 (0.53) | 5,590 | −11.7% vs +11.8% | 28.1% | 0 |
+  | Weather | 0.11 (0.18) | 9,396 | +0.8% vs +7.1% | 76.1% | 0 |
+
+  **λ = 0 in all four buckets**, so the frozen S\* still makes no trades in test.
+- **Annualization (A7) barely matters** (log growth −0.97 vs −0.96; FOMC P&L −$0.8k vs −$1.0k). The per-event cap binds before the horizon-scaled Kelly fraction does, so removing the 1/τ scaling cannot raise FOMC positions much. Hypothesis H3a (annualization changes cross-horizon allocation) therefore cannot be tested at $100k with these caps.
+- Positions are held to settlement: 45 days on average, cost-weighted.
+
+**Test backtests** (annualized log growth / max drawdown / P&L by bucket):
+
+| Run | Log growth | MDD | Weather | NBA | BTC | FOMC |
+|---|---|---|---|---|---|---|
+| S\* (frozen, λ = 0) | 0 | 0 | 0 | 0 | 0 | 0 |
+| S1 model only + independent ½ Kelly | −13.38 | −100% | −$1.7k | −$92.8k | −$3.8k | −$1.7k |
+| S2 calibrated market + ½ Kelly | −1.75 | −83% | −$4.5k | −$65.8k | +$5.2k | −$8.2k |
+| S3 constant blend + ½ Kelly | −7.91 | −99.9% | −$1.5k | −$93.1k | −$1.4k | −$3.8k |
+| D1 (CSK, λ forced to 0.5) | −0.96 | −62% | −$8.7k | −$47.0k | +$5.4k | −$1.0k |
+
+Compared with §0.4.1, D1's weather, NBA and BTC P&L moved by −$0.7k, +$0.6k and +$1.4k. The causes are sharing the bankroll and risk budget with FOMC, plus the ρ̂ changes above.
+
+**Diagnostic ablations on D1:**
+
+| Ablation | Log growth | MDD | Notes |
+|---|---|---|---|
+| S5 no risk constraints | −6.75 | −99.7% | FOMC peak exposure 98%, FOMC −$4.9k |
+| A4 ρ = 0 | −0.93 | −62% | — |
+| A5 no HHI | −0.95 | −62% | — |
+| A6 no bucket caps | −0.94 | −62% | — |
+| A7 no annualization | −0.97 | −63% | FOMC −$0.8k |
+| Weather only (LOBO) | −0.09 | −11% | −$6.3k (−$5.9k in §0.4.1; ρ̂ draw changed) |
+| NBA only (LOBO) | −0.87 | −55% | −$48.0k (−$45.1k in §0.4.1; ρ̂ draw changed) |
+| BTC only (LOBO) | +0.04 | −16% | +$3.2k (unchanged) |
+| **FOMC only (LOBO)** | −0.01 | −5% | −$0.9k on $21.7k bought, fees $0.3k |
+| R1 strict fill | −1.03 | −64% | — |
+| R2 π = 25% | −1.19 | −67% | FOMC −$2.0k |
+
+- **FOMC-only book, by meeting:** four meetings made +$0.2k to +$2.2k, mostly by buying YES on "hold" and NO on the neighbouring 25 bp moves (median buy price $0.91). Two lost:
+  - March 2026: a NO on "hold" bought near $0.04 expired worthless (−$0.9k);
+  - September 2026: the meeting resolved as a 25 bp hike, so the book lost both its "hold" YES and its "no hike" positions (−$3.2k).
+- This is the favorite–longshot pattern again: many small gains on favorites, wiped out by one surprise. The sizes are too small and too few to call it an edge or a loss.
+- Without risk constraints (S2, S5), FOMC exposure reaches 86–98% of NAV in a single meeting and the bucket loses $4.9k–8.2k. The per-event cap is what keeps that risk small.
+
+**Assumption that matters more here.** Cash earns 0% (D-T11). At the test-period 3-month T-bill rate (3.8% on average), the FOMC-only book's $21.7k held for 45 days forgoes about $0.1k of interest. That is small next to its −$0.9k P&L, but it would grow with longer holds or larger positions.
+
+**Conclusion.**
+- A long-horizon partition bucket now runs end to end. It is free of look-ahead: walk-forward by month of t, a lagged FRED release time and a meeting-time rule for the last decision (test `test_fomc_features_are_point_in_time`).
+- RQ1 repeats: recalibrating the market beats the mid, while the free rate model does not; with 6 test meetings, the gain is not significant.
+- RQ3: the long horizon does not change the allocation at $100k, because the per-event cap binds first. The ERR gate again keeps the system out (FOMC ERR −1.45).
 
 ---
 
@@ -1076,7 +1192,8 @@ Items marked **[Owner]** were confirmed by the project owner. Everything else is
 - **[Owner] O2** Timeline 5–8 weeks (6-week core plus buffer).
 - **[Owner] O3** Simulated bankroll \$100k, plus a capacity curve.
 - **[Owner] O4** Free external data only. No sportsbook odds; Predexon free tier only.
-- **[Owner] O5** (2026-12-08) The bucket build-out stops at three inner buckets for now: weather city highs, NBA game winners and BTC daily 17:00 ET. Each sits in its own macro bucket (Weather, Sports, Financials). This narrows O1 for the current phase. Economics and Politics are not built. Deferred to the next rerun that is needed anyway: per-bucket seeds for the randomized PIT used in ρ estimation (§0.4.1).
+- **[Owner] O5** (2026-12-08) The bucket build-out stops at three inner buckets for now: weather city highs, NBA game winners and BTC daily 17:00 ET. Each sits in its own macro bucket (Weather, Sports, Financials). This narrows O1 for the current phase. Economics and Politics are not built. Deferred to the next rerun that is needed anyway: per-bucket seeds for the randomized PIT used in ρ estimation (§0.4.1). *Superseded by O6.*
+- **[Owner] O6** (2026-12-08) Add a fourth, long-horizon inner bucket: FOMC rate decisions (`KXFEDDECISION`) in the Economics macro bucket (§0.5). Politics is still not built. The per-bucket PIT seeds from O5 were not added in the four-bucket run.
 
 ### Data decisions
 - **D-D1** The inner-bucket list and series tickers in §2.1.2 (selected for recurring structure and sample size). BTC is placed in Financials even though Kalshi labels it Crypto.
@@ -1156,6 +1273,19 @@ Items marked **[Owner]** were confirmed by the project owner. Everything else is
 - **D-B9** Fees: `KXBTCD` is `quadratic` with multiplier 1 and has no fee changes (checked 2026-12-07), so θ = 0.07 applies unchanged.
 - **D-B10** Compute: with the owner's approval, heavy collection and the three-bucket calibrate/test stages run on the Duke Lighthouse server. It uses a CPython 3.12.4 venv with the same package versions as the Mac and 16 worker processes. This amends D-E1. Only code and derived Parquet files are transferred; no credentials.
 - **D-B11** End-of-data settlement (bug fix): positions still open after the last snapshot are paid out at their own settlement times, with no new decisions. Before the fix, the final day's positions stayed marked at the bid, so final NAV and cash-flow P&L disagreed. This mattered most for BTC-only, where $5.1k was left open. Test: `test_positions_open_at_end_of_data_are_settled`.
+
+### Added during the four-bucket extension (v1.4; details in §0.5)
+- **D-F1** Fourth inner bucket = FOMC rate decisions (`KXFEDDECISION`), in the Economics macro bucket, chosen by the owner as the long-horizon bucket (O6). Each meeting is a five-category partition C26/C25/H0/H25/H26.
+- **D-F2** Data window: meetings 2023-01 → 2026-11; only the last 91 days before close are downloaded. Decision window = close − 90 d → close − 1 h. This replaces the Economics row of §2.1.4 for this series.
+- **D-F3** Events with fewer than five markets (six in 2023–2024) train calibration and fusion but are never traded, because they are not full partitions.
+- **D-F4** External data = FRED `DTB4WK`, `DTB3`, `DTB6`, `DFEDTAR`, `DFEDTARU`, `DFEDTARL` (fredgraph CSV, key-less) and the Federal Reserve meeting calendars (scheduled meetings only). A FRED value for day d is available at 21:00 UTC on the next business day.
+- **D-F5** A decision counts as known at 20:00 UTC on the meeting day (after the 2 pm ET statement in both summer and winter time). The label is the change in the target midpoint (range midpoint from 2008-12-16, else the target) from the day before to two days after the meeting, bucketed at ±12.5 bp and ±37.5 bp.
+- **D-F6** Private model = ordered logit on T-bill-minus-target spreads (4-week, 3-month, 6-month), the 4-week spread only when no meeting is in between, the number of meetings in between, the sign of the last decision and log horizon. Fitted on scheduled meetings since 2001-08, one row per day within 90 days, each meeting weighted equally, L2 penalty 0.01; walk-forward by month with a 2-day embargo.
+- **D-F7** Look-ahead rule for long-lived markets: all walk-forward fits (model, calibration, fusion) are indexed by the month of the decision time t, not by the meeting month. Test: `test_fomc_features_are_point_in_time`.
+- **D-F8** Risk wiring: orientation = tighter policy; ρ snapshot 24 h before close; ρ clusters = events (singletons). With 7 events ρ is not identified and falls back to 0.
+- **D-F9** Fees: `quadratic_with_maker_fees`, multiplier 1, no fee changes (checked 2026-12-08). The backtest only takes liquidity, so θ = 0.07 applies.
+- **D-F10** `expiration_value` is text for this series ("Hike 0bps"); non-numeric values are stored as missing. Results come from the `result` field as for every bucket.
+- **D-F11** D-T11 (cash earns 0%) is kept. It matters more for long holds; for the test FOMC-only book it understates foregone interest by about $0.1k (§0.5.1).
 
 ---
 

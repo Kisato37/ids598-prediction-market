@@ -6,7 +6,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pm import backtest, csk, features, pricing, risk  # noqa: E402
+from pm import backtest, csk, features, fomc_data, pricing, risk  # noqa: E402
 from pm.config import load_config  # noqa: E402
 
 CFG = load_config()
@@ -176,3 +176,25 @@ def test_positions_open_at_end_of_data_are_settled():
     assert [r["t"] for r in nav_log] == [500.0, 700.0]
     assert nav_log[-1]["nav"] == 102.0 + 2 * 0.5                       # unsettled C stays marked
     assert 92.0 + 8.0 + sum(t["cash_flow"] for t in trades) == cash
+
+
+def test_fomc_features_are_point_in_time():
+    """A FRED value for day d is usable only from the next business day 21:00 UTC, and a meeting's decision
+    counts as the previous move only after 20:00 UTC on the meeting day."""
+    idx = pd.to_datetime(["2026-01-08", "2026-01-09"])            # Thursday, Friday
+    fred = pd.DataFrame({"DTB4WK": [3.5, 3.9], "DTB3": [3.6, 4.0], "DTB6": [3.7, 4.1], "mid": [3.625, 3.625]},
+                        index=idx)
+    av = fomc_data.availability(fred)
+    meet = pd.DataFrame({"meeting": pd.to_datetime(["2026-01-12", "2026-03-18"])})
+    dec = meet.assign(chg=[-0.25, np.nan], y=[1, -1])
+    ts = lambda s: int(pd.Timestamp(s, tz="UTC").timestamp())  # noqa: E731
+    M = ts("2026-03-18 18:55")
+    t = np.array([ts(x) for x in ["2026-01-09 20:59", "2026-01-09 21:00", "2026-01-12 19:59", "2026-01-12 20:00",
+                                  "2026-01-12 21:00"]])
+    f = fomc_data.features_at(av, meet, dec, t, np.full(len(t), M))
+    assert np.isnan(f["s4"].iloc[0])                               # Thursday's value is out only at Fri 21:00
+    assert np.isclose(f["s4"].iloc[1], 3.5 - 3.625)                # Thursday's value from Fri 21:00
+    assert np.isclose(f["s4"].iloc[3], 3.5 - 3.625)                # Friday's value not out before Mon 21:00
+    assert np.isclose(f["s4"].iloc[4], 3.9 - 3.625)
+    assert f["prev"].iloc[2] == 0 and f["prev"].iloc[3] == -1      # the Jan-12 cut is known from 20:00 UTC
+    assert f["n_between"].iloc[2] == 1 and f["n_between"].iloc[3] == 0

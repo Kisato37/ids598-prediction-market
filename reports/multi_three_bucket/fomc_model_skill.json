@@ -1,0 +1,18 @@
+{
+  "n_meetings_oos": 150,
+  "logloss_model": 0.7028989099882716,
+  "logloss_base_rate": 1.027543482058607,
+  "top_category_hit": 0.7739999999999999,
+  "logloss_model_ex2022": 0.534966544903569,
+  "logloss_base_ex2022": 0.7776625150327412,
+  "training_meetings": 202,
+  "last_params": {
+    "s4": 0.0791,
+    "s3": 0.9868,
+    "s6": 1.9496,
+    "s4_next": 0.0708,
+    "n_between": -0.0552,
+    "prev": 1.8366,
+    "log_h": 0.0345
+  }
+}
